@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f6f8fc"><meta name="description" content="Sua central pessoal de flashcards e revisões">
+  <link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="styles.css">
+  <title>Central de Flashcards</title>
+</head>
+<body>
+  <header class="top"><div><span class="eyebrow">SEU ESPAÇO DE APRENDIZAGEM</span><h1>Central de Flashcards</h1><p>Organize, pratique e acompanhe suas revisões.</p></div><button id="addBtn" class="primary">＋ Novo cartão</button></header>
+  <main>
+    <section class="stats"><article><span>Cartões ativos</span><strong id="total">0</strong></article><article><span>Para revisar hoje</span><strong id="due">0</strong></article><article><span>Matérias</span><strong id="subjects">0</strong></article></section>
+    <nav class="tabs"><button class="tab active" data-view="library">Biblioteca</button><button class="tab" data-view="review">Revisar</button><button class="tab" data-view="manage">Importar e backup</button></nav>
+    <section id="library" class="view"><div class="filters"><input id="search" placeholder="Buscar pergunta ou assunto…"><select id="subjectFilter"><option value="">Todas as matérias</option></select><select id="cycleFilter"><option value="">Todos os ciclos</option></select></div><div id="cards" class="cards"></div></section>
+    <section id="review" class="view hidden"><div class="review-wrap"><div class="review-head"><span id="reviewProgress">Revisão</span><span id="reviewCount"></span></div><article class="flashcard"><span id="reviewMeta" class="eyebrow"></span><h2 id="question">Nenhum cartão para revisar agora.</h2><div id="answer" class="answer hidden"></div><button id="showAnswer" class="primary">Mostrar resposta</button><div id="ratings" class="ratings hidden"><button data-rating="again">Não sabia</button><button data-rating="hard">Difícil</button><button data-rating="good">Bom</button><button data-rating="easy">Fácil</button></div></article></div></section>
+    <section id="manage" class="view hidden"><div class="manage-grid"><article class="panel"><h2>Importar cartões</h2><p>Importe arquivos CSV, JSON ou Excel (.xlsx/.xls).</p><input type="file" id="importFile" accept=".csv,.json,.xlsx,.xls"><p class="hint">Colunas recomendadas: pergunta, resposta, matéria, ciclo, assunto.</p><button id="importBtn" class="primary">Importar arquivo</button><p id="importStatus" class="hint"></p><a href="template.csv" download>Baixar modelo CSV</a></article><article class="panel"><h2>Backup</h2><p>Salve uma cópia dos seus cartões ou restaure um backup anterior.</p><button id="exportBtn" class="secondary">Exportar backup JSON</button><label class="file-label">Restaurar backup<input id="restoreFile" type="file" accept=".json"></label><p class="hint">Os dados ficam armazenados neste navegador. Faça backups regularmente.</p></article></div></section>
+  </main>
+  <dialog id="editor"><form method="dialog" id="cardForm"><div class="dialog-head"><h2 id="formTitle">Novo cartão</h2><button type="button" id="closeDialog" class="icon-btn">✕</button></div><input type="hidden" id="cardId"><label>Pergunta<textarea id="qInput" required rows="3" placeholder="Digite a pergunta"></textarea></label><label>Resposta<textarea id="aInput" required rows="4" placeholder="Digite a resposta"></textarea></label><div class="two"><label>Matéria<select id="sInput" required></select></label><label>Ciclo<select id="cInput" required></select></label></div><label>Assunto<input id="topicInput" placeholder="Ex.: Sistema decimal"></label><div class="dialog-actions"><button type="button" id="cancelBtn" class="secondary">Cancelar</button><button class="primary" type="submit">Salvar cartão</button></div></form></dialog>
+  <footer>Central de Flashcards · Seus dados permanecem neste dispositivo.</footer>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script><script src="config.js"></script><script src="app.js"></script>
+</body></html>
