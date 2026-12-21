@@ -16,3 +16,11 @@ Envie os arquivos desta pasta para a raiz do repositório GitHub Pages. O site �
 
 ## Importação PDF
 PDFs com texto selecionável são extraídos para um cartão provisório; revise e edite o conteúdo antes de usar. PDFs escaneados/imagens exigem OCR, que não está incluído nesta versão.
+
+
+## Atualização de importação e filtros
+- Importação reconhece cabeçalhos com ou sem acentos e variações comuns: Matéria/Disciplina, Frente/Pergunta, Verso/Resposta, Assunto/Tópico e Ciclo/Nivelamento.
+- Formatos aceitos: CSV, JSON, XLSX, XLS, HTML/HTM e PDF. Arquivos HTML com tabelas (incluindo exportações do Excel) são lidos automaticamente.
+- Os filtros de matéria são preenchidos a partir das matérias encontradas nos cartões; os ciclos de estudo também incluem valores encontrados na importação.
+- Os campos Matéria e Tópico oferecem sugestões com base nos dados já cadastrados.
+- Ao reimportar cartões com a mesma frente e verso, os metadados são atualizados sem apagar o progresso de revisão.
