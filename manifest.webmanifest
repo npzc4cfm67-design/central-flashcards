@@ -1,11 +1,10 @@
 {
   "name": "Central de Flashcards",
-  "short_name": "Central",
+  "short_name": "Flashcards",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#f4efe3",
+  "background_color": "#fbfaf4",
   "theme_color": "#1e3f5a",
-  "description": "Seu espaço acadêmico de aprendizagem e revisão.",
   "icons": [
     {
       "src": "./icons/icon-192.png",
