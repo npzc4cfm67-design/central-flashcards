@@ -1,4 +1,6 @@
 # Alterações
+## Versão 29
+- Botão Ver exemplos; o app abre mesmo quando o navegador bloqueia o armazenamento.
 ## Versão 28, 01/01/2027
 - Importar arquivo preserva imagens, modelos e tipos; exemplos incluídos; cartão centralizado com letra serifada.
 ## Exclusão, 30/12/2026

@@ -11,7 +11,7 @@ term:['Prazo',[['n','Ato ou procedimento'],['p','Prazo (dias úteis ou corridos)
 hypo:['Caso hipotético',[['n','Fatos e pergunta','area'],['s','Fundamentação e solução (uma etapa por linha)','steps']]]},
 eng:{formula:['Fórmula, variável e unidade',[['n','O que se calcula'],['q','Fórmula','code'],['v','Variáveis: símbolo, grandeza, unidade SI','code']]],
 solve:['Resolução passo a passo',[['n','Enunciado','area'],['s','Passos (um por linha)','steps']]],
-code:['Código',[['n','Pergunta','area'],['k','Código (nunca é executado)','code']]]}};
+code:['Código',[['n','Pergunta','area'],['k','Código (nunca é executado)','code'],['r','Resposta','area']]]}};
 const seg=()=>SEG[Tracks.list().find(t=>t.id===Tracks.current()).seg]&&Tracks.list().find(t=>t.id===Tracks.current()).seg;
 $('#card-type').closest('label').insertAdjacentHTML('beforebegin','<label id="card-model-l">Modelo<select id="card-model"></select></label>');
 $('#card-back').closest('label').insertAdjacentHTML('afterend','<div id="model-fields"></div>');
@@ -32,7 +32,8 @@ build(c){const m=get();if(!m){delete c.template;return c}
 const v={};m[1].forEach(([k])=>v[k]=(values[k]||'').trim());c.template=sel.value;c.type='basic';c.data={v};c.front=v.n;
 c.back=m[1].slice(1).filter(([k])=>v[k]).map(([k,label,kind])=>kind==='steps'?v[k]:`${label.split(' (')[0]}: ${kind==='date'?v[k].split('-').reverse().join('/'):v[k]}`).join('\n')||v.n;return c},
 mount(root,c){if(!c.template)return;const all=Object.values(M).find(s=>s[c.template]);if(!all)return;const fields=all[c.template][1],wrap=root.querySelector('.face-back .face-body>div'),p=wrap.lastElementChild;
-if(fields.some(f=>f[2]==='code'))p.classList.add('mono');
+if(c.template==='code'&&c.data?.v?.k){const pre=document.createElement('p');pre.className='mono';pre.textContent=c.data.v.k;root.querySelector('.face-front .face-body>div').append(pre);if(c.data.v.r)p.textContent=c.data.v.r}
+else if(fields.some(f=>f[2]==='code'))p.classList.add('mono');
 if(fields.some(f=>f[0]==='d')){const d=c.data?.v?.d;if(!d||d<addDays(-365)){const s=document.createElement('p');s.className='miss';s.textContent='Verificar vigência';wrap.append(s)}}
 if(!fields.some(f=>f[2]==='steps'))return;const lines=c.back.split('\n').filter(Boolean);let n=1;const b=document.createElement('button');b.type='button';b.className='step-next';
 const show=()=>{p.textContent=lines.slice(0,n).join('\n');b.textContent=`Próxima etapa (${n}/${lines.length})`;b.hidden=n>=lines.length};b.onclick=e=>{e.stopPropagation();n++;show()};wrap.append(b);show()},

@@ -1,4 +1,6 @@
 'use strict';
+// Pré-visualizações isoladas bloqueiam o armazenamento: usa a memória para o app abrir
+try{localStorage.getItem('x')}catch(e){const m=new Map();Object.defineProperty(window,'localStorage',{configurable:true,value:{getItem:k=>m.has(k)?m.get(k):null,setItem:(k,v)=>m.set(k,String(v)),removeItem:k=>m.delete(k)}})}
 // Janelas do próprio app: confirm/prompt/alert do navegador podem ser bloqueados no iPad
 function ask(msg,{word,ok='Confirmar',cancel=true}={}){return new Promise(res=>{const d=document.createElement('dialog');d.className='ask';
 const p=document.createElement('p'),bar=document.createElement('div');p.textContent=msg;d.append(p);bar.className='ask-bar';

@@ -254,3 +254,10 @@ dialog[open]{animation:pop .28s ease-out}dialog[open]::backdrop{animation:fade .
 .face-body .mono{text-align:left}
 .face-body .opts button{text-align:center;font-family:inherit}
 .face-body small{font-family:-apple-system,BlinkMacSystemFont,Roboto,sans-serif}
+
+#load-examples::before{content:"★"}.demo-note{background:#fdecd9;border-left:5px solid #c56a1a;border-radius:8px;padding:10px 14px;margin:0 0 12px}
+
+.study-session .card-stage{width:min(90vw,460px);height:max(430px,calc(100dvh - 270px));max-height:680px;aspect-ratio:auto}
+.study-session .face{padding:66px 24px 62px}.face-body p{font-size:clamp(18px,4.6vw,23px);overflow-wrap:anywhere}.face-body .pic img{max-height:26vh}.face-body .mono{font-size:15px!important}
+.face-body.more{-webkit-mask-image:linear-gradient(#000 85%,transparent);mask-image:linear-gradient(#000 85%,transparent)}
+.ex-list{display:grid;gap:10px}.ex-list button{min-height:52px;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--navy);font-size:16px;font-weight:650}

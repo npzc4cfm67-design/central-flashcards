@@ -4,7 +4,7 @@ function all(){return new Promise((res,rej)=>{const r=db.transaction(STORE).obje
 // Só confirma no fim da transação; qualquer falha desfaz tudo
 function write(fn){return new Promise((res,rej)=>{const t=db.transaction(STORE,'readwrite');t.oncomplete=()=>res();t.onabort=()=>rej(t.error||Error('Gravação cancelada'));try{fn(t.objectStore(STORE))}catch(e){t.abort();rej(e)}})}
 const putMany=a=>write(o=>a.forEach(c=>{c.trackId=c.trackId||Tracks.current();o.put(c)})),put=c=>putMany([c]),del=id=>write(o=>o.delete(id));
-const getOne=id=>new Promise((res,rej)=>{const r=db.transaction(STORE).objectStore(STORE).get(id);r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});
+let getOne=id=>new Promise((res,rej)=>{const r=db.transaction(STORE).objectStore(STORE).get(id);r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});
 const DAY='central-selecao-dia';
 function saveDay(){try{localStorage.setItem(DAY,JSON.stringify({date:today(),ids:[...dayIds]}))}catch(e){}}
 function loadDay(){try{const d=JSON.parse(localStorage.getItem(DAY));if(d?.date===today())dayIds=new Set(d.ids)}catch(e){}}
